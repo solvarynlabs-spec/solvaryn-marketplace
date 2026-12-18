@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solvaryn Marketplace — Logiciels de gestion pour l'Algérie</title>
-<meta name="description" content="Solvaryn Marketplace : achetez en dinars huit logiciels de gestion hors ligne pour l'Algérie. Caisse, stock, factures, CRM, RH, finance, paie et ERP.">
+<meta name="description" content="Solvaryn Marketplace : achetez en dinars quatorze logiciels hors ligne pour l'Algérie. Gestion : caisse, stock, factures, CRM, RH, finance, paie et ERP. Santé : cabinet médical, dentaire, pharmacie, vétérinaire, laboratoire et kinésithérapie.">
 <link rel="icon" href="assets/labs/logo-mark.png">
 <style>
 @font-face{font-family:Inter;src:url(assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -233,6 +233,11 @@ main.page{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
 .tabs button{height:2.4rem;padding:0 1.1rem;border-radius:99rem;font-size:.9rem;font-weight:500;color:var(--fonts-64)}
 .tabs button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink)}
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.plans__cat{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;margin:3.2rem 0 1.2rem;font-size:var(--h3,1.8rem);font-weight:600}
+.plans__cat small{font-size:.95rem;font-weight:400;opacity:.65}
+.plans__cat i{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:.7rem;background:#0f766e;color:#fff;font-style:normal;font-size:1.3rem}
+.plans.sante{grid-template-columns:repeat(3,1fr)}
+.plan.sante .plan__name{color:#0f766e}
 .plan{position:relative;display:flex;flex-direction:column;border-radius:1.6rem;background:var(--secondbg);overflow:hidden}
 .plan .ph{height:11rem}
 .plan__body{padding:1.4rem 1.4rem 1.3rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
@@ -417,7 +422,7 @@ main.page{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
   .ai__grid-alt .md .ph:first-child{height:24rem}
   .list__main__content{padding:6.5rem 2rem 2rem}
   .st__h{font-size:3.6rem}.st__num{font-size:6rem}
-  .plans{grid-template-columns:repeat(2,1fr)}
+  .plans,.plans.sante{grid-template-columns:repeat(2,1fr)}
   .about__grid{grid-template-columns:1fr}
   .about__img{height:30rem}
   .faq{grid-template-columns:1fr;gap:2rem}
@@ -481,7 +486,7 @@ main.page{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
   .sec{padding:5rem 1rem 4rem}
   .sec__head{flex-direction:column;align-items:flex-start;gap:1.2rem;margin-bottom:2rem}
   .sec__head h2{font-size:2.5rem;letter-spacing:-.06rem}
-  .plans{grid-template-columns:1fr}
+  .plans,.plans.sante{grid-template-columns:1fr}
   .plan.erp{grid-column:auto;flex-direction:column}
   .plan.erp .ph{width:100%;height:11rem}
   .plan.erp .plan__body{padding:1.4rem}
@@ -759,12 +764,12 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
     <div id="visite">
       <div class="ai__top">
         <a class="spark" href="visite.html" aria-label="Ouvrir le showroom 3D"><svg><use href="#spark"/></svg></a>
-        <div class="ai__tag"><i></i><div class="u-title-2">Catalogue · 8 logiciels</div></div>
+        <div class="ai__tag"><i></i><div class="u-title-2">Catalogue · 14 logiciels</div></div>
         <div class="ai__grid">
           <div class="ai__input ph"><img src="assets/img/p-entrance.jpg" alt="Showroom 3D de la marketplace"></div>
           <svg class="ai__arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div class="d2"><div class="d2__main">
-            <div class="d2__head"><div><b>Choisissez vos logiciels</b><small data-sel-count>Solvaryn · 0 sur 8 sélectionnés</small></div><a class="d2__pill" href="visite.html">✦ Showroom 3D</a></div>
+            <div class="d2__head"><div><b>Choisissez vos logiciels</b><small data-sel-count>Solvaryn · 0 sur 14 sélectionnés</small></div><a class="d2__pill" href="visite.html">✦ Showroom 3D</a></div>
             <div class="d2__grid" id="d2grid"></div>
           </div></div>
         </div>
@@ -774,7 +779,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
           <div class="col"><div class="ph t"><img src="shots/crm-1.jpg" alt=""></div><div class="ph"><img src="shots/finance-2.jpg" alt=""></div></div>
         </div>
         <div class="ai__title">
-          <h3 class="u-h3" data-flash>Huit logiciels,<br>un seul catalogue.</h3>
+          <h3 class="u-h3" data-flash>Quatorze logiciels,<br>un seul catalogue.</h3>
           <p class="u-body-2 u-fonts-64">Cliquez sur un logiciel : vraies captures d'écran, description<br>en français et en arabe, vidéo, prix et achat en dinars.</p>
           <div class="row"><a class="btn" href="#tarifs" hover-stagger-wrap><div class="u-btn" hover-stagger>Voir le catalogue</div></a><a class="btn ghost" href="visite.html" hover-stagger-wrap><div class="u-btn" hover-stagger>Showroom 3D</div></a></div>
         </div>
@@ -790,7 +795,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
           <div class="st__top">
             <div class="st__row1"><h3 class="st__h" data-flash-stb>Choisissez<br>votre <span class="it">logiciel.</span></h3><div class="st__num" data-flash-stb>01</div></div>
             <div class="st__info">
-              <div><div class="st__tag">Huit logiciels</div><p class="st__p">Caisse, stock, factures, CRM,<br>RH, finance, paie et ERP.</p></div>
+              <div><div class="st__tag">Gestion et santé</div><p class="st__p">Caisse, stock, factures, paie, ERP…<br>et six logiciels pour la santé.</p></div>
               <div><div class="st__tag">Fiche FR · عربي</div><p class="st__p">Captures réelles, vidéo et<br>description en français et en arabe.</p></div>
             </div>
           </div>
@@ -860,6 +865,8 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
       </div>
     </div>
     <div class="plans" id="plans"></div>
+    <h3 class="plans__cat" id="sante"><i>+</i>Santé <small>Cabinets, pharmacies, laboratoires · كل ما يحتاجه قطاع الصحة</small></h3>
+    <div class="plans sante" id="plansSante"></div>
     <p class="note">Installateurs Windows 10 et 11 (64 bits), environ 120 Mo chacun. Ils ne sont pas encore signés numériquement : Windows peut afficher un avertissement au premier lancement.</p>
   </section>
 
@@ -968,6 +975,12 @@ const P = [
   { id: "hr", name: "Solvaryn RH", short: "Personnel", setup: "Solvaryn-RH-Setup.exe", text: "Le dossier du personnel et les congés, sans papier ni tableur.", facts: ["Contrats CDI, CDD", "Congés et soldes", "Accès par rôle"] },
   { id: "finance", name: "Solvaryn Finance", short: "Trésorerie", setup: "Solvaryn-Finance-Setup.exe", text: "Caisse, banque et CCP : savoir où est l'argent, chaque jour.", facts: ["Comptes multiples", "Virements internes", "Rapports TVA"] },
   { id: "payroll", name: "Solvaryn Payroll", short: "Paie", setup: "Solvaryn-Payroll-Setup.exe", text: "La paie algérienne : IRG, CNAS et bulletins en quelques minutes.", facts: ["Barème IRG", "CNAS 9 %", "Bulletins PDF"] },
+  { id: "clinic", cat: "sante", video: false, name: "Solvaryn Clinic", short: "Cabinet médical", setup: "Solvaryn-Clinic-Setup.exe", text: "Agenda, dossier patient, ordonnances et certificats : le cabinet médical sans papier.", facts: ["Salle d'attente en direct", "Ordonnances et certificats", "Données médicales protégées"] },
+  { id: "dental", cat: "sante", video: false, name: "Solvaryn Dental", short: "Dentaire", setup: "Solvaryn-Dental-Setup.exe", text: "Schéma dentaire, plan de traitement et honoraires, dent par dent.", facts: ["Schéma dentaire FDI", "Plan de traitement chiffré", "Actes et tarifs"] },
+  { id: "pharmacy", cat: "sante", video: false, soon: true, name: "Solvaryn Pharmacy", short: "Pharmacie", setup: "Solvaryn-Pharmacy-Setup.exe", text: "Comptoir, stock, lots et péremptions, ordonnances et tiers payant CNAS.", facts: ["Alertes de péremption", "Lots par médicament", "Caisse et factures"] },
+  { id: "vet", cat: "sante", video: false, soon: true, name: "Solvaryn Vet", short: "Vétérinaire", setup: "Solvaryn-Vet-Setup.exe", text: "Fiches animaux et propriétaires, consultations et rappels de vaccins.", facts: ["Rappels de vaccins", "Historique par animal", "Caisse et stock"] },
+  { id: "lab", cat: "sante", video: false, soon: true, name: "Solvaryn Lab", short: "Laboratoire", setup: "Solvaryn-Lab-Setup.exe", text: "Demandes, saisie des résultats, validation et compte rendu imprimé.", facts: ["Valeurs de référence", "Résultats hors normes signalés", "Validation biologique"] },
+  { id: "physio", cat: "sante", video: false, soon: true, name: "Solvaryn Physio", short: "Kinésithérapie", setup: "Solvaryn-Physio-Setup.exe", text: "Prises en charge, séances et suivi de la douleur, séance après séance.", facts: ["Progression des séances", "Courbe de douleur", "Reçus par séance"] },
   { id: "erp", name: "Solvaryn ERP", short: "ERP", setup: "Solvaryn-ERP-Setup.exe", text: "Les sept logiciels réunis : toute l'entreprise dans une seule application, au prix d'un ensemble.", facts: ["Les 7 modules inclus", "Utilisateurs et rôles", "Sauvegardes automatiques", "Français, English, العربية"] },
 ];
 const BY = Object.fromEntries(P.map((p) => [p.id, p]));
@@ -980,6 +993,12 @@ const INFO = {
   hr: { fr: "Solvaryn RH tient le dossier de chaque salarié : contrats CDI et CDD, postes, documents, congés et soldes. Les accès sont limités par rôle pour protéger les informations personnelles.", arName: "الموارد البشرية", ar: "يحفظ Solvaryn RH ملف كل موظف: العقود غير محددة ومحددة المدة، المناصب، الوثائق، العطل والأرصدة. الوصول محدود حسب الدور لحماية المعلومات الشخصية.", arFacts: ["عقود دائمة ومؤقتة", "العطل والأرصدة", "صلاحيات حسب الدور"] },
   finance: { fr: "Solvaryn Finance suit la caisse, les comptes bancaires et le CCP : encaissements, décaissements, virements internes et rapprochements. Les rapports de TVA et de trésorerie sont prêts en fin de mois.", arName: "المالية والخزينة", ar: "يتابع Solvaryn Finance الصندوق والحسابات البنكية والحساب البريدي الجاري: المقبوضات والمدفوعات والتحويلات الداخلية والمطابقة. تقارير الرسم على القيمة المضافة والخزينة جاهزة في نهاية كل شهر.", arFacts: ["حسابات متعددة", "تحويلات داخلية", "تقارير الرسم على القيمة المضافة"] },
   payroll: { fr: "Solvaryn Payroll calcule la paie selon les règles algériennes : barème IRG, cotisation salariale CNAS de 9 %, primes et retenues. Les bulletins sont générés en PDF et les états de cotisation sont prêts à déclarer.", arName: "الأجور", ar: "يحسب Solvaryn Payroll الأجور وفق القواعد الجزائرية: جدول الضريبة على الدخل الإجمالي، اشتراك الضمان الاجتماعي 9٪، المنح والاقتطاعات. كشوف الرواتب بصيغة PDF وكشوف الاشتراكات جاهزة للتصريح.", arFacts: ["جدول IRG", "اشتراك CNAS 9٪", "كشوف رواتب PDF"] },
+  clinic: { fr: "Solvaryn Clinic organise le cabinet médical : agenda par praticien avec salle d'attente, dossier patient complet (antécédents, allergies, groupe sanguin, assurance CNAS ou CASNOS), consultations avec constantes, ordonnances et certificats imprimés à l'en-tête du cabinet, et encaissement des honoraires. Les données médicales ne sont visibles que par les praticiens.", arName: "العيادة الطبية", ar: "ينظّم Solvaryn Clinic العيادة الطبية: مواعيد لكل طبيب مع قاعة الانتظار، ملف كامل للمريض (السوابق، الحساسية، فصيلة الدم، التأمين CNAS أو CASNOS)، فحوصات مع المؤشرات الحيوية، وصفات طبية وشهادات مطبوعة باسم العيادة، وتحصيل الأتعاب. لا يطّلع على المعطيات الطبية إلا الأطباء.", arFacts: ["قاعة الانتظار مباشرة","الوصفات والشهادات","حماية المعطيات الطبية"] },
+  dental: { fr: "Solvaryn Dental affiche le schéma dentaire de chaque patient (numérotation FDI) : cliquez sur une dent pour voir ses soins prévus, en cours ou réalisés. Plan de traitement chiffré, liste d'actes et tarifs du cabinet, honoraires et reste à payer, agenda et reçus.", arName: "عيادة طب الأسنان", ar: "يعرض Solvaryn Dental مخطط أسنان كل مريض (ترقيم FDI): انقر على سن لرؤية علاجاته المخططة أو الجارية أو المنجزة. خطة علاج مسعّرة، قائمة أعمال العيادة وأسعارها، الأتعاب والمبلغ المتبقي، المواعيد والوصولات.", arFacts: ["مخطط الأسنان FDI","خطة علاج مسعّرة","الأعمال والأسعار"] },
+  pharmacy: { fr: "Solvaryn Pharmacy réunit le comptoir et l'officine : caisse avec lecteur code-barres, stock, lots avec dates de péremption et alertes avant expiration, ordonnances servies avec organisme payeur (CNAS, CASNOS, Chifa) et part assurée, factures aux organismes.", arName: "الصيدلية", ar: "يجمع Solvaryn Pharmacy الشباك والصيدلية: صندوق مع قارئ الرموز الشريطية، المخزون، الحصص مع تواريخ انتهاء الصلاحية وتنبيهات قبل انتهائها، الوصفات المصروفة مع الهيئة الدافعة (CNAS، CASNOS، الشفاء) والحصة المؤمنة، والفواتير للهيئات.", arFacts: ["تنبيهات انتهاء الصلاحية","الحصص لكل دواء","الصندوق والفواتير"] },
+  vet: { fr: "Solvaryn Vet tient la fiche de chaque animal et de son propriétaire : espèce, race, puce, historique des consultations, traitements et vaccins. Les rappels de vaccins à faire apparaissent chaque matin. Caisse et stock pour les produits vendus au cabinet.", arName: "العيادة البيطرية", ar: "يحفظ Solvaryn Vet بطاقة كل حيوان ومالكه: النوع، السلالة، الشريحة، سجل الفحوصات والعلاجات واللقاحات. تظهر تذكيرات التلقيح المستحقة كل صباح. صندوق ومخزون للمنتجات المباعة في العيادة.", arFacts: ["تذكيرات التلقيح","سجل كل حيوان","الصندوق والمخزون"] },
+  lab: { fr: "Solvaryn Lab gère le laboratoire d'analyses : catalogue avec unités et valeurs de référence, demandes urgentes ou normales, saisie des résultats avec les valeurs hors normes signalées, validation biologique puis compte rendu imprimé ou PDF, et encaissement.", arName: "مخبر التحاليل", ar: "يسيّر Solvaryn Lab مخبر التحاليل: دليل بالوحدات والقيم المرجعية، طلبات مستعجلة أو عادية، إدخال النتائج مع إبراز القيم غير الطبيعية، المصادقة البيولوجية ثم تقرير مطبوع أو PDF، والتحصيل.", arFacts: ["القيم المرجعية","إبراز النتائج غير الطبيعية","المصادقة البيولوجية"] },
+  physio: { fr: "Solvaryn Physio suit chaque prise en charge de rééducation : diagnostic, prescripteur, objectifs et nombre de séances. Chaque séance enregistre les techniques et la douleur avant et après ; la progression et la courbe de douleur se voient d'un coup d'œil.", arName: "العلاج الطبيعي", ar: "يتابع Solvaryn Physio كل ملف إعادة تأهيل: التشخيص، الطبيب الواصف، الأهداف وعدد الحصص. تسجّل كل حصة التقنيات والألم قبل وبعد؛ ويظهر التقدم ومنحنى الألم بنظرة واحدة.", arFacts: ["تقدّم الحصص","منحنى الألم","وصل لكل حصة"] },
   erp: { fr: "Solvaryn ERP réunit les sept logiciels dans une seule application : caisse, stock, factures, CRM, RH, finance et paie partagent les mêmes articles, clients et salariés. Un compte administrateur, des rôles par utilisateur et des sauvegardes automatiques.", arName: "النظام المتكامل ERP", ar: "يجمع Solvaryn ERP البرامج السبعة في تطبيق واحد: نقطة البيع والمخزون والفوترة وإدارة الزبائن والموارد البشرية والمالية والأجور تتشارك نفس المنتجات والزبائن والموظفين. حساب مدير واحد، صلاحيات لكل مستخدم ونسخ احتياطي تلقائي.", arFacts: ["الوحدات السبع مدمجة", "المستخدمون والصلاحيات", "نسخ احتياطي تلقائي"] },
 };
 /* ==== COORDONNÉES DE PAIEMENT — À REMPLIR PAR SOLVARYN ====
@@ -999,7 +1018,7 @@ const PAYMENT = {
 const SOFIZPAY_URL = "https://www.sofizpay.com/make-cib-transaction/";
 const TVA = 0.19;
 /* Prix en DZD, par poste, hors taxes — à modifier ici (identiques à la visite 3D) */
-const PRICES = { pos: { subscription: 24000, lifetime: 69000 }, stock: { subscription: 24000, lifetime: 69000 }, invoice: { subscription: 18000, lifetime: 52000 }, crm: { subscription: 20000, lifetime: 58000 }, hr: { subscription: 20000, lifetime: 58000 }, finance: { subscription: 22000, lifetime: 64000 }, payroll: { subscription: 26000, lifetime: 75000 }, erp: { subscription: 98000, lifetime: 290000 } };
+const PRICES = { clinic: { subscription: 22000, lifetime: 64000 }, dental: { subscription: 24000, lifetime: 69000 }, pharmacy: { subscription: 28000, lifetime: 82000 }, vet: { subscription: 24000, lifetime: 69000 }, lab: { subscription: 28000, lifetime: 82000 }, physio: { subscription: 20000, lifetime: 58000 }, pos: { subscription: 24000, lifetime: 69000 }, stock: { subscription: 24000, lifetime: 69000 }, invoice: { subscription: 18000, lifetime: 52000 }, crm: { subscription: 20000, lifetime: 58000 }, hr: { subscription: 20000, lifetime: 58000 }, finance: { subscription: 22000, lifetime: 64000 }, payroll: { subscription: 26000, lifetime: 75000 }, erp: { subscription: 98000, lifetime: 290000 } };
 const LIC = { trial: "Essai gratuit 30 jours", subscription: "Abonnement annuel", lifetime: "Licence à vie" };
 const fmt = (v) => new Intl.NumberFormat("fr-FR").format(v).replace(/\u202f|\u00a0/g, " ") + " DA";
 $$("[data-current-year]").forEach((e) => (e.textContent = new Date().getFullYear()));
@@ -1021,7 +1040,7 @@ function toggleItem(id, force) {
 function syncAll() {
   $$("[data-count]").forEach((b) => (b.textContent = items.length || ""));
   $$(".d2__cell").forEach((c) => c.classList.toggle("sel", has(c.dataset.id)));
-  const n = items.length; const sc = $("[data-sel-count]"); if (sc) sc.textContent = `Solvaryn · ${n} sur 8 sélectionné${n > 1 ? "s" : ""}`;
+  const n = items.length; const sc = $("[data-sel-count]"); if (sc) sc.textContent = `Solvaryn · ${n} sur ${P.length} sélectionné${n > 1 ? "s" : ""}`;
   $$("[data-add]").forEach((b) => { const on = has(b.dataset.add); b.classList.toggle("on", on); b.textContent = on ? "Dans le devis ✓" : "Ajouter au devis"; });
   renderQuote();
 }
@@ -1038,30 +1057,35 @@ gsap.set(".toast", { xPercent: -50, left: "50%", y: "150%", x: 0, transform: "no
 $("#d2grid").innerHTML = P.map((p) => `<button class="d2__cell" data-id="${p.id}" aria-label="Sélectionner ${p.name}"><div class="ph"><img src="assets/photos/${p.id}.jpg" alt="" loading="lazy"></div><span class="d2__check"><svg><use href="#check"/></svg></span><span class="lab"><img src="assets/logos/${p.id}.svg" alt="">${p.short}</span></button>`).join("");
 $("#d2grid").addEventListener("click", (e) => { const c = e.target.closest(".d2__cell"); if (!c) return; if (e.target.closest(".d2__check")) toggleItem(c.dataset.id); else openProduct(c.dataset.id); });
 function renderPlans() {
-  $("#plans").innerHTML = [P[7], ...P.slice(0, 7)].map((p) => {
+  const gestion = P.filter((p) => !p.cat);
+  $("#plans").innerHTML = [BY.erp, ...gestion.filter((p) => p.id !== "erp")].map(planCard).join("");
+  $("#plansSante").innerHTML = P.filter((p) => p.cat === "sante").map(planCard).join("");
+  syncAll();
+}
+function planCard(p) {
+  {
     const pr = PRICES[p.id][bill];
-    return `<article class="plan ${p.id === "erp" ? "erp" : ""}">${p.id === "erp" ? '<span class="plan__flag">Le plus complet</span>' : ""}
+    return `<article class="plan ${p.id === "erp" ? "erp" : ""} ${p.cat ?? ""}">${p.id === "erp" ? '<span class="plan__flag">Le plus complet</span>' : ""}
       <div class="ph"><img src="assets/photos/${p.id}.jpg" alt="" loading="lazy"><img class="plan__shot" src="shots/${p.id}-1.jpg" alt="${p.name}, capture d'écran réelle" loading="lazy"></div>
       <div class="plan__body">
         <div class="plan__name"><img src="assets/logos/${p.id}.svg" alt="">${p.name}</div>
         <p class="plan__txt">${p.text}</p>
         <ul class="plan__facts">${p.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
         <div class="plan__price">${fmt(pr)}<small>${bill === "subscription" ? "par poste / an" : "par poste, une fois"}</small></div>
-        <div class="plan__btns"><button class="mini p" data-buy="${p.id}">Acheter</button><button class="mini" data-video="${p.id}">▶ Vidéo</button><button class="mini" data-open="${p.id}">Fiche FR · عربي</button><a class="mini dl" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>⬇ Télécharger</a><button class="mini" data-add="${p.id}">Ajouter au devis</button></div>
+        <div class="plan__btns"><button class="mini p" data-buy="${p.id}">Acheter</button>${p.video === false ? "" : `<button class="mini" data-video="${p.id}">▶ Vidéo</button>`}<button class="mini" data-open="${p.id}">Fiche FR · عربي</button>${p.soon ? `<span class="mini" aria-disabled="true" style="opacity:.6;cursor:default">Téléchargement bientôt</span>` : `<a class="mini dl" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>⬇ Télécharger</a>`}<button class="mini" data-add="${p.id}">Ajouter au devis</button></div>
       </div></article>`;
-  }).join("");
-  syncAll();
+  }
 }
 $$(".tabs button").forEach((b) => b.addEventListener("click", () => { bill = b.dataset.bill; $$(".tabs button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderPlans(); }));
-$("#plans").addEventListener("click", (e) => {
+$$("#plans, #plansSante").forEach((grid) => grid.addEventListener("click", (e) => {
   const a = e.target.closest("[data-add]"); if (a) return toggleItem(a.dataset.add);
   const v = e.target.closest("[data-video]"); if (v) return openProduct(v.dataset.video, "video");
   const b = e.target.closest("[data-buy]"); if (b) return openProduct(b.dataset.buy, "pay");
   if (e.target.closest("a")) return;
   const card = e.target.closest(".plan"); if (card) openProduct(card.querySelector("[data-open]").dataset.open);
-});
+}));
 $("#footProducts").innerHTML = P.map((p) => `<li><button data-open="${p.id}">${p.name}</button></li>`).join("");
-document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o && !o.closest("#plans")) openProduct(o.dataset.open); });
+document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o && !o.closest("#plans, #plansSante")) openProduct(o.dataset.open); });
 renderPlans();
 
 /* ------------------------------------------------ quote drawer */
@@ -1134,7 +1158,7 @@ function openProduct(id, tab) {
   sheet = { id, lic: bill, seats: 1 };
   openModal(`<div class="sheet" data-sheet="${id}">
     <div class="sheet__media">
-      <div class="sheet__tabs" role="tablist"><button data-tab="shots" aria-selected="true">Photos et captures</button><button data-tab="video" aria-selected="false">▶ Vidéo</button></div>
+      <div class="sheet__tabs" role="tablist"><button data-tab="shots" aria-selected="true">Photos et captures</button>${p.video === false ? "" : `<button data-tab="video" aria-selected="false">▶ Vidéo</button>`}</div>
       <div class="sheet__stage">
         <img class="sheet__main" src="shots/${id}-1.jpg" alt="${p.name}, capture d'écran réelle">
         <video class="sheet__video" src="videos/${id}.mp4" controls playsinline preload="metadata" hidden></video>
@@ -1149,7 +1173,7 @@ function openProduct(id, tab) {
         <div class="sheet__row"><label>Licence<select data-s="lic"><option value="subscription">Abonnement annuel — ${fmt(PRICES[id].subscription)} / poste</option><option value="lifetime">Licence à vie — ${fmt(PRICES[id].lifetime)} / poste</option></select></label>
         <label>Postes<input data-s="seats" type="number" min="1" max="500" value="1"></label></div>
         <div class="sheet__sum" data-sum></div>
-        <div class="sheet__btns"><button class="btn" data-step="pay">Acheter</button><a class="btn ghost" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>Essai gratuit 30 jours</a></div>
+        <div class="sheet__btns"><button class="btn" data-step="pay">Acheter</button>${p.soon ? `<span class="btn ghost" aria-disabled="true" style="opacity:.6;cursor:default">Essai gratuit : bientôt</span>` : `<a class="btn ghost" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>Essai gratuit 30 jours</a>`}</div>
         <div class="sheet__links"><button data-add="${id}">${has(id) ? "Dans le devis ✓" : "Ajouter au devis"}</button><a href="visite.html?n=${4 + ORDER_NODES.indexOf(id)}">Voir son bureau en 3D</a></div>
       </div>
       <div class="sheet__pay" hidden></div>
