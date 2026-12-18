@@ -379,6 +379,15 @@ main.page{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
 .sheet__form .opt small{font-size:.8rem}
 .sheet__form .btn{grid-column:1/-1}
 .modal__box .fine{grid-column:1/-1;font-size:.78rem;margin-top:.6rem}
+.client input{font:inherit;font-size:.9rem;padding:.55rem .7rem;border-radius:.7rem;border:1px solid var(--fonts-20);background:var(--mainbg);color:var(--fonts-100);width:100%}
+.client .sheet__form{grid-template-columns:1fr 1fr auto;align-items:end}
+.client h3{margin-bottom:.4rem}
+.mine{display:flex;flex-direction:column;gap:.35rem;margin:.8rem 0 1rem;font-size:.8rem;color:var(--fonts-64)}
+.mine button{text-align:left;padding:.55rem .8rem;border:1px solid var(--lines);border-radius:.7rem;font-size:.88rem;color:var(--fonts-100)}
+.lic-box{width:100%;font:12px/1.4 ui-monospace,Consolas,monospace;padding:.6rem;border-radius:.7rem;border:1px solid var(--fonts-20);background:var(--mainbg);color:var(--fonts-100);word-break:break-all;resize:vertical}
+.ok-line{color:oklch(55% .13 150);font-weight:500;margin:.2rem 0 .6rem}.err-line{color:oklch(55% .17 25)}
+.lnk-u{text-decoration:underline;text-underline-offset:.2em;color:inherit;font:inherit}
+@media (max-width:700px){.client .sheet__form{grid-template-columns:1fr}.is-header-btn[data-client]{display:none}}
 .sheet__ref{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border-radius:1rem;background:var(--btn-bg);color:var(--btn-ink);margin-bottom:.8rem}
 .sheet__ref span{font-size:.75rem}.sheet__ref b{font-size:1.2rem;letter-spacing:.03rem;flex:1}
 .sheet__ref button,.pl button{font-size:.75rem;text-decoration:underline}
@@ -663,6 +672,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
     <button class="icon-btn is-header-btn" data-open-quote aria-label="Mon devis">
       <svg viewBox="0 0 16 16"><path d="M3 2.5h10v11H3z M5.5 5.5h5M5.5 8h5M5.5 10.5h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="badge" data-count></span>
     </button>
+    <button class="btn ghost is-header-btn" data-client hover-stagger-wrap><div class="u-btn" hover-stagger>Espace client</div></button>
     <a class="btn is-header-btn" href="#tarifs" hover-stagger-wrap><div class="u-btn" hover-stagger>Voir le catalogue</div></a>
   </div>
 </header>
@@ -691,6 +701,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
       <div class="menu__item is-last">
         <div class="u-small-text-1 u-fonts-50">Contact</div>
         <div class="menu__links row">
+          <button class="lnk u-title-2" data-client hover-stagger>Espace client</button>
           <button class="lnk u-title-2" data-open-quote hover-stagger>Demander un devis</button>
         </div>
       </div>
@@ -936,7 +947,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
         <li><a href="#tarifs">Catalogue</a></li><li><a href="#how">Comment ça marche</a></li><li><a href="visite.html">Showroom 3D</a></li><li><a href="#apropos">À propos</a></li><li><a href="#faq">Questions fréquentes</a></li>
       </ul></div>
       <div><h5>Légal et contact</h5><ul>
-        <li id="contact"><a href="https://wa.me/213796446383" target="_blank" rel="noopener">WhatsApp 0796 44 63 83</a></li><li><a href="https://wa.me/213563414247" target="_blank" rel="noopener">WhatsApp 0563 41 42 47</a></li><li><button data-open-quote>Demander un devis</button></li><li><button data-legal="privacy">Confidentialité</button></li><li><button data-legal="terms">Conditions de licence</button></li><li><button data-legal="install">Aide à l'installation</button></li>
+        <li id="contact"><a href="https://wa.me/213796446383" target="_blank" rel="noopener">WhatsApp 0796 44 63 83</a></li><li><a href="https://wa.me/213563414247" target="_blank" rel="noopener">WhatsApp 0563 41 42 47</a></li><li><button data-client>Espace client</button></li><li><button data-open-quote>Demander un devis</button></li><li><button data-legal="privacy">Confidentialité</button></li><li><button data-legal="terms">Conditions de licence</button></li><li><button data-legal="install">Aide à l'installation</button></li>
       </ul></div>
     </div>
     <div class="footer__big" aria-hidden="true">Solvar<span class="it">yn</span></div>
@@ -1014,8 +1025,6 @@ const PAYMENT = {
   /* SofizPay : clé PUBLIQUE du compte marchand (commence par G). Ne jamais mettre ici la clé secrète (S...). */
   sofizpay: "GCBOEMS52WXFD2IC2YUJVQI74TTP3RBETE74TM6ZHGQL3R4B43RMMMKI",
 };
-/* Paiement par carte CIB / Edahabia via la passerelle SofizPay (même appel que sofizpay-sdk-js makeCIBTransaction) */
-const SOFIZPAY_URL = "https://www.sofizpay.com/make-cib-transaction/";
 const TVA = 0.19;
 /* Prix en DZD, par poste, hors taxes — à modifier ici (identiques à la visite 3D) */
 const PRICES = { clinic: { subscription: 22000, lifetime: 64000 }, dental: { subscription: 24000, lifetime: 69000 }, pharmacy: { subscription: 28000, lifetime: 82000 }, vet: { subscription: 24000, lifetime: 69000 }, lab: { subscription: 28000, lifetime: 82000 }, physio: { subscription: 20000, lifetime: 58000 }, pos: { subscription: 24000, lifetime: 69000 }, stock: { subscription: 24000, lifetime: 69000 }, invoice: { subscription: 18000, lifetime: 52000 }, crm: { subscription: 20000, lifetime: 58000 }, hr: { subscription: 20000, lifetime: 58000 }, finance: { subscription: 22000, lifetime: 64000 }, payroll: { subscription: 26000, lifetime: 75000 }, erp: { subscription: 98000, lifetime: 290000 } };
@@ -1228,20 +1237,70 @@ function showPay() {
       <p class="fine">Les données de carte sont saisies uniquement sur la page de paiement SofizPay, jamais sur ce site.</p>
     </form>`;
 }
-function placeOrder(form) {
-  const f = Object.fromEntries(new FormData(form)), t = totals(), p = BY[sheet.id];
-  const d = new Date(), ref = `SLV-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  const order = { ref, date: d.toISOString(), product: sheet.id, lic: sheet.lic, seats: sheet.seats, ht: t.ht, tva: t.tva, ttc: t.ttc, method: f.method, status: "en attente", client: { name: f.name, tel: f.tel, email: f.email, nif: f.nif, wilaya: f.wilaya } };
+const API = "https://api.solvaryncareerdz.com";
+const escH = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+async function api(path, body) {
+  let r;
+  try { r = await fetch(API + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}); }
+  catch { throw new Error("Service de commande injoignable. Vérifiez votre connexion ou contactez-nous sur WhatsApp."); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Service indisponible. Réessayez ou contactez-nous sur WhatsApp.");
+  return d;
+}
+const myOrders = () => { try { return JSON.parse(localStorage.getItem("solvaryn-orders") || "[]").filter((o) => o.token); } catch { return []; } };
+const saveOrder = (o) => { try { const all = myOrders().filter((x) => x.ref !== o.ref); all.push(o); localStorage.setItem("solvaryn-orders", JSON.stringify(all.slice(-20))); } catch {} };
+function orderView(o) {
+  const head = `<div class="sheet__ref"><span>Référence</span><b>${escH(o.ref)}</b><button data-copy="${escH(o.ref)}">Copier</button></div>
+    <p class="sheet__recap">${escH(o.productName)} · ${LIC[o.lic] || ""} · ${o.seats} poste${o.seats > 1 ? "s" : ""} · <b>${fmt(o.ttc)} TTC</b></p>`;
+  if (o.status === "paid") return head + `<p class="ok-line">Paiement confirmé. Votre licence est prête.</p>
+    <ol class="steps"><li><b>Téléchargez et installez</b> ${escH(o.productName)} (Windows 10 ou 11).</li><li>Ouvrez <b>Paramètres › Licence</b>, collez la clé ci-dessous, puis « Activer ». L'activation se fait hors ligne.</li></ol>
+    <div class="sheet__btns" style="margin:.8rem 0">${o.downloadUrl ? `<a class="btn" href="${escH(o.downloadUrl)}" rel="noopener">Télécharger l'installateur</a>` : ""}<button class="btn ghost" data-copy="${escH(o.license)}">Copier la clé de licence</button></div>
+    <textarea class="lic-box" readonly rows="4">${escH(o.license)}</textarea>
+    <p class="fine">Gardez cette clé : vous la retrouverez à tout moment dans l'Espace client avec votre référence et votre téléphone.</p>`;
+  if (o.status === "cancelled") return head + `<p>Cette commande a été annulée. Pour toute question, contactez-nous sur WhatsApp.</p>`;
+  return head + `<p><b>Paiement en attente de confirmation.</b></p><ul>${o.method === "sofizpay" ? "<li>Si vous venez de payer par carte, la confirmation arrive en général en moins d'une minute : cette page se met à jour toute seule.</li><li>Si le paiement a échoué ou a été annulé, rien n'a été débité : vous pouvez recommencer depuis la fiche du logiciel.</li>" : "<li>Dès que Solvaryn reçoit votre virement ou versement, votre clé et votre lien apparaissent ici.</li>"}<li>Gardez votre référence <b>${escH(o.ref)}</b>.</li></ul>
+    ${PAYMENT.whatsapp ? `<div class="sheet__btns" style="margin-top:.8rem"><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(`Bonjour Solvaryn, ma commande ${o.ref} (${o.productName}) est toujours en attente.`)}">Une question ? WhatsApp</a></div>` : ""}`;
+}
+async function showOrder(box, load, poll = 0) {
+  try {
+    const o = await load();
+    if (!box.isConnected) return;
+    box.innerHTML = orderView(o);
+    if (o.status === "pending" && o.method === "sofizpay" && poll < 30) setTimeout(() => showOrder(box, load, poll + 1), 4000);
+  } catch (err) { if (box.isConnected) box.innerHTML = `<p class="err-line">${escH(err.message)}</p>`; }
+}
+function openClient(ref = "") {
+  const mine = myOrders().slice().reverse();
+  openModal(`<div class="client"><h3>Espace client</h3><p>Retrouvez votre clé de licence et votre lien de téléchargement.</p>
+    ${mine.length ? `<div class="mine"><span>Commandes passées sur cet appareil</span>${mine.map((o) => `<button data-mine="${escH(o.ref)}">${escH(o.ref)} · ${escH(BY[o.product]?.name || o.product)} · ${fmt(o.ttc)}</button>`).join("")}</div>` : ""}
+    <form class="sheet__form" data-client-form><label>Référence de commande<input name="ref" required maxlength="32" placeholder="SLV-…" value="${escH(ref)}" autocomplete="off"></label><label>Téléphone de la commande<input name="tel" required maxlength="20" inputmode="tel" autocomplete="tel"></label><button class="btn" type="submit">Afficher ma commande</button></form>
+    <div data-orderview style="margin-top:1rem"></div></div>`, true);
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-client]"); if (c) { e.preventDefault(); return openClient(c.dataset.client || ""); }
+  const m = e.target.closest("[data-mine]"); if (m) { const o = myOrders().find((x) => x.ref === m.dataset.mine); const box = $("[data-orderview]", modal); if (o && box) { box.innerHTML = "<p>Chargement…</p>"; showOrder(box, () => api(`/api/orders/${encodeURIComponent(o.ref)}?t=${encodeURIComponent(o.token)}`)); } }
+});
+modal.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-client-form]"); if (!f) return;
+  e.preventDefault();
+  const box = $("[data-orderview]", modal); box.innerHTML = "<p>Recherche…</p>";
+  showOrder(box, () => api("/api/client", { ref: f.ref.value.trim(), tel: f.tel.value.trim() }));
+});
+async function placeOrder(form) {
+  const f = Object.fromEntries(new FormData(form)), p = BY[sheet.id];
+  if (f.method === "sofizpay" && !f.email) { toast("L'e-mail est obligatoire pour payer par carte"); form.email.focus(); return; }
+  const btn = form.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Enregistrement…";
+  let r;
+  try {
+    r = await api("/api/orders", { product: sheet.id, lic: sheet.lic, seats: sheet.seats, name: f.name, tel: f.tel, email: f.email, nif: f.nif, wilaya: f.wilaya, method: f.method, returnUrl: location.origin + location.pathname });
+  } catch (err) { btn.disabled = false; btn.textContent = "Valider la commande"; toast(err.message); return; }
+  const t = { ht: r.ht, tva: r.tva, ttc: r.ttc }, ref = r.ref;
+  saveOrder({ ref, token: r.token, product: sheet.id, lic: sheet.lic, seats: sheet.seats, ttc: r.ttc, method: f.method, date: new Date().toISOString() });
   if (f.method === "sofizpay") {
-    if (!f.email) { toast("L'e-mail est obligatoire pour payer par carte"); form.email.focus(); return; }
-    try { const all = JSON.parse(localStorage.getItem("solvaryn-orders") || "[]"); all.push(order); localStorage.setItem("solvaryn-orders", JSON.stringify(all)); } catch {}
-    const back = new URL(location.pathname, location.origin); back.searchParams.set("commande", ref);
-    const q = new URLSearchParams({ account: PAYMENT.sofizpay, amount: String(t.ttc), full_name: f.name, phone: f.tel, email: f.email, memo: `${ref} ${p.name}`, return_url: back.href, redirect: "yes" });
-    $(".sheet__pay", modal).innerHTML = `<h4>Redirection vers SofizPay…</h4><div class="sheet__ref"><span>Référence</span><b>${ref}</b></div><p class="fine">Vous allez payer <b>${fmt(t.ttc)}</b> par carte CIB ou Edahabia sur la page sécurisée SofizPay. Gardez votre référence.</p>`;
-    setTimeout(() => location.assign(`${SOFIZPAY_URL}?${q}`), 900);
+    $(".sheet__pay", modal).innerHTML = `<h4>Redirection vers SofizPay…</h4><div class="sheet__ref"><span>Référence</span><b>${ref}</b></div><p class="fine">Vous allez payer <b>${fmt(t.ttc)}</b> par carte CIB ou Edahabia sur la page sécurisée SofizPay. Après le paiement, votre clé de licence et votre lien de téléchargement s'affichent automatiquement.</p>`;
+    setTimeout(() => location.assign(r.paymentUrl), 900);
     return;
   }
-  try { const all = JSON.parse(localStorage.getItem("solvaryn-orders") || "[]"); all.push(order); localStorage.setItem("solvaryn-orders", JSON.stringify(all)); } catch {}
   const configured = f.method === "bank" ? PAYMENT.rib : PAYMENT.ccp || PAYMENT.rip;
   const coords = f.method === "bank"
     ? payLine("Bénéficiaire", PAYMENT.beneficiary) + payLine("Banque", PAYMENT.bank) + payLine("RIB", PAYMENT.rib)
@@ -1253,7 +1312,7 @@ function placeOrder(form) {
     <ol class="steps">
       <li><b>Payez ${fmt(t.ttc)}</b> par ${f.method === "bank" ? "virement bancaire" : "CCP ou BaridiMob"} en indiquant la référence <b>${ref}</b> comme motif.</li>
       <li><b>Envoyez la preuve de paiement</b> (reçu ou capture) avec la référence.</li>
-      <li><b>Recevez votre lien de téléchargement et votre clé de licence</b>, puis saisissez la clé dans Paramètres › Licence. L'activation se fait hors ligne.</li>
+      <li><b>Recevez votre lien de téléchargement et votre clé de licence</b> dès réception du paiement : ils s'affichent dans l'<button class="lnk-u" data-client="${ref}">Espace client</button> (référence + téléphone) et vous sont aussi envoyés par WhatsApp.</li>
     </ol>
     <div class="coords">${configured ? coords : `<div class="todo">Coordonnées de paiement non encore renseignées. Solvaryn doit compléter l'objet <code>PAYMENT</code> dans <code>index.html</code>.</div>`}</div>
     <div class="sheet__btns">${PAYMENT.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}">Envoyer la preuve sur WhatsApp</a>` : ""}<button class="btn ghost" data-copy-msg>Copier le récapitulatif</button></div>
@@ -1496,16 +1555,14 @@ document.addEventListener("click", (e) => {
 
 /* retour de la page de paiement SofizPay */
 (function paymentReturn() {
-  const u = new URL(location.href), ref = u.searchParams.get("commande"); if (!ref) return;
-  let order = null; try { order = JSON.parse(localStorage.getItem("solvaryn-orders") || "[]").find((o) => o.ref === ref); } catch {}
-  const extra = [...u.searchParams].filter(([k]) => k !== "commande").map(([k, v]) => `<div class="pl"><span>${k.replace(/[<>&"]/g, "")}</span><b>${v.replace(/[<>&"]/g, "").slice(0, 120)}</b></div>`).join("");
-  const msg = order ? [`Commande Solvaryn ${ref}`, `${BY[order.product].name} — ${LIC[order.lic]} — ${order.seats} poste(s)`, `Montant payé par carte (SofizPay) : ${fmt(order.ttc)} TTC`, `Client : ${order.client.name} — ${order.client.tel} — ${order.client.email}`].join("\n") : `Commande Solvaryn ${ref}`;
+  const u = new URL(location.href), ref = u.searchParams.get("commande"), token = u.searchParams.get("t"); if (!ref) return;
   history.replaceState(null, "", location.pathname + location.hash);
-  const show = () => openModal(`<h3>Retour du paiement</h3><div class="sheet__ref" style="background:oklch(73% .115 85);color:oklch(23% .05 168);display:flex;gap:.8rem;padding:.9rem 1rem;border-radius:1rem;margin-bottom:1rem"><span>Référence</span><b style="flex:1">${ref}</b></div>
-    ${order ? `<p>${BY[order.product].name} · ${LIC[order.lic]} · ${order.seats} poste(s) · <b>${fmt(order.ttc)} TTC</b></p>` : ""}
-    <ul><li>Si le paiement a été accepté, la référence <b>${ref}</b> apparaît dans le compte SofizPay de Solvaryn.</li><li>Après vérification, votre lien de téléchargement et votre clé de licence vous sont envoyés par WhatsApp.</li><li>Si le paiement a échoué ou a été annulé, rien n'a été débité : vous pouvez réessayer depuis la fiche du logiciel.</li></ul>
-    ${extra ? `<div class="coords" style="margin-top:1rem">${extra}</div>` : ""}
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">${PAYMENT.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}">Prévenir Solvaryn sur WhatsApp</a>` : ""}<button class="btn ghost" data-copy="${msg.replace(/"/g, "&quot;")}">Copier le récapitulatif</button></div>`, true);
+  const show = () => {
+    openModal(`<div class="client"><h3>Votre commande</h3><div data-orderview><p>Vérification du paiement…</p></div></div>`, true);
+    const box = $("[data-orderview]", modal);
+    if (token) showOrder(box, () => api(`/api/orders/${encodeURIComponent(ref)}?t=${encodeURIComponent(token)}`));
+    else openClient(ref);
+  };
   document.addEventListener("preloader:done", () => setTimeout(show, 600), { once: true });
 })();
 window.__site = { items: () => items, toggleItem, openDrawer, closeDrawer, openVideo, openProduct };
