@@ -1,0 +1,11 @@
+Photos : Unsplash (https://unsplash.com), licence Unsplash — usage commercial libre, sans attribution obligatoire.
+pos.jpg      photo-1647427017067-8f33ccbae493
+stock.jpg    photo-1644079446600-219068676743
+invoice.jpg  photo-1554224155-cfa08c2a758f
+crm.jpg      photo-1521791136064-7986c2920216
+hr.jpg       photo-1522071820081-009f0129c71c
+finance.jpg  photo-1709880945165-d2208c6ad2ec
+payroll.jpg  photo-1626266061368-46a8f578ddd6
+erp.jpg      photo-1579389083078-4e7018379f7e
+shop.jpg     photo-1631856954913-c751a44490ec
+Les identifiants "photo-..." s'ouvrent sur https://images.unsplash.com/<identifiant>.

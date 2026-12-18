@@ -1,0 +1,4 @@
+Installateurs Windows de Solvaryn (essai gratuit 30 jours) :
+  Solvaryn-POS-Setup.exe, -Stock-, -Invoice-, -CRM-, -RH-, -Finance-, -Payroll-, -ERP-
+L'outil d'administration « Solvaryn Licences » n'est volontairement PAS publié ici.
+Les installateurs ne sont pas signés (Authenticode) : Windows SmartScreen peut afficher un avertissement.

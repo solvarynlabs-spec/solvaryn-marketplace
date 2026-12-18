@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Solvaryn invoice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4f3e"/><stop offset="1" stop-color="#0c271e"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#g)"/>
+<path d="M0 46 Q20 40 64 58 V64 H0z" fill="#ffffff" opacity=".04"/>
+<rect x="50" y="6" width="5" height="5" rx="1" fill="#d6b05a"/><rect x="56" y="12" width="3.5" height="3.5" rx=".8" fill="#f6f2e4" opacity=".85"/><rect x="45" y="11" width="3" height="3" rx=".7" fill="#d6b05a" opacity=".6"/>
+<g fill="none" stroke="#d6b05a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15h16l7 7v27H21z"/><path d="M37 15v7h7"/><path d="M26 29h13M26 34h13M26 39h8"/></g>
+<text x="32.5" y="54" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="0" fill="#d6b05a"></text>
+</svg>

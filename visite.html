@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solvaryn — Visite 3D du siège</title>
+<meta name="description" content="Visitez le siège Solvaryn : huit bureaux, huit logiciels de gestion algériens, hors ligne, en dinars.">
+<link rel="icon" href="branding/erp.svg">
+<style>
+:root{
+  --ink:#0F1B2D; --navy:#1F4F8F; --paper:#EEF2F7; --line:rgba(15,27,45,.12); --glass:rgba(255,255,255,.9);
+  --ease:cubic-bezier(.2,.7,.2,1); --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d1117;color:var(--ink)}
+body{font:500 15px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2.5px solid #4C8DF6;outline-offset:2px}
+.wordmark{font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#tilt{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hot{position:absolute;inset:0;pointer-events:none}
+
+/* tags (go to a place) */
+.tag{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;
+  background:var(--glass);box-shadow:0 6px 22px rgba(10,20,40,.22);font-weight:650;font-size:13.5px;white-space:nowrap;transform-origin:0 50%}
+.tag img{width:22px;height:22px;border-radius:6px}
+.tag i{font-style:normal;color:#5b6575;font-weight:500;font-size:12px}
+/* dots (open a card) */
+.dot{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:auto;border-radius:50%}
+.dot b{position:absolute;inset:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--c,#1F4F8F),0 4px 14px rgba(0,0,0,.35)}
+.dot b::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--c,#1F4F8F);line-height:1}
+.dot s{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0}
+
+/* card */
+#card{position:absolute;left:0;top:0;width:min(340px,86vw);pointer-events:auto;background:#fff;border-radius:16px;box-shadow:0 22px 60px rgba(10,20,40,.35);
+  padding:18px 18px 16px;display:none;transform-origin:0 0;z-index:7}
+#card h3{font-size:18px;line-height:1.2;margin:2px 0 6px}
+#card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+#card p{color:#3c4656;font-size:14px}
+#card ul{list-style:none;margin:10px 0 0;display:grid;gap:5px}
+#card li{font-size:13.5px;padding-left:18px;position:relative}
+#card li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--c)}
+#card .shot{width:100%;border-radius:9px;margin-top:10px;border:1px solid var(--line);display:block}
+#card .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#card .x{position:absolute;right:10px;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#5b6575}
+#card .x:hover{background:#f0f2f6}
+#card .links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+#card .links button{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:9px;background:#f5f7fa;font-size:13px;font-weight:600;text-align:left}
+#card .links img{width:20px;height:20px;border-radius:5px}
+.price{display:flex;gap:14px;margin-top:12px;padding:10px 12px;background:#f5f7fa;border-radius:10px;font-size:12.5px;color:#5b6575}
+.price b{display:block;font-size:16px;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;font-weight:650;font-size:13.5px;background:#eef1f6;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--c,#1F4F8F);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.btn.p:hover{filter:brightness(1.08)}
+.switchrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-weight:600;font-size:14px}
+
+/* ---------- chrome ---------- */
+.bar{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:14px 18px;pointer-events:none;z-index:6}
+.bar > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45);font-size:14px}
+.brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.place{margin:0 auto;padding:8px 16px;border-radius:999px;background:rgba(13,17,23,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:650;font-size:14px;white-space:nowrap}
+.place small{opacity:.7;font-weight:500;margin-left:6px}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--glass);box-shadow:0 6px 20px rgba(0,0,0,.18);font-weight:650;font-size:14px;white-space:nowrap}
+#wsCount{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--navy);color:#fff;display:inline-grid;place-items:center;font-size:12px}
+#wsLabel.added{color:#1b7f4b}
+
+#nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;z-index:5;align-items:center}
+#hint{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);color:#fff;font-size:12.5px;opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.7);white-space:nowrap;z-index:4;pointer-events:none}
+
+#switches{position:fixed;left:18px;bottom:18px;z-index:5;background:var(--glass);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.2);padding:10px 12px;width:236px}
+#switches h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#5b6575;display:flex;justify-content:space-between;align-items:center}
+#switches h4 button{font-size:13px;color:#5b6575;padding:0 2px}
+#switches label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px;font-weight:600;cursor:pointer}
+#switches label:first-of-type{margin-top:4px}
+#switches label.na{opacity:.38}
+#switches.closed label{display:none}
+.tg{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:10px;background:#c9ced8;position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .18s}
+.tg:checked{background:#1F8F5B}
+.tg:checked::after{left:16px}
+
+#mini{position:fixed;right:18px;bottom:18px;z-index:5;width:200px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.25);opacity:0;pointer-events:none}
+#mini canvas{display:block;width:100%;height:auto}
+
+/* workspace */
+#ws{position:fixed;right:18px;top:68px;z-index:7;width:min(410px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;border-radius:16px;
+  box-shadow:0 24px 70px rgba(10,20,40,.38);padding:18px;display:none}
+#ws h3{font-size:17px}
+#ws .sub{font-size:13px;color:#5b6575;margin:2px 0 12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.item .top{display:flex;align-items:center;gap:10px}
+.item .top img{width:28px;height:28px;border-radius:7px}
+.item .top b{flex:1}
+.item .top button{color:#8a93a3;font-size:12.5px}
+.item .opts{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.item select,.item input{font:inherit;font-size:13px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.item input{width:62px}
+.item .sum{margin-left:auto;font-weight:700}
+.item .dl{font-size:12.5px;color:var(--navy);margin-top:6px;display:inline-block}
+.total{display:flex;justify-content:space-between;font-weight:750;font-size:16px;padding:10px 2px;border-top:1px solid var(--line);margin-top:4px}
+.note{font-size:12px;color:#6b7484;margin-top:6px}
+textarea#quote{width:100%;height:180px;margin-top:10px;font:12.5px/1.45 Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;display:none;resize:vertical}
+.empty{padding:18px 4px;color:#6b7484;font-size:14px}
+
+/* demo (real software) */
+#demo{position:fixed;inset:0;z-index:9;display:none;background:#0d1117;color:#fff;transform-origin:50% 50%}
+#demo .head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+#demo .head img{width:32px;height:32px;border-radius:8px}
+#demo .head h3{font-size:16px}
+#demo .head span{color:#9aa4b4;font-size:13px}
+#demo .tabs{display:flex;gap:4px;margin-left:auto}
+#demo .tabs button{padding:8px 13px;border-radius:9px;color:#c7cfdb;font-weight:600;font-size:13.5px}
+#demo .tabs button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff}
+#demo .body{position:absolute;inset:61px 0 64px 0;display:grid;place-items:center;padding:14px;min-height:0}
+#demo video{max-width:100%;max-height:calc(100vh - 160px);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#000}
+#demo .shotview{display:none;width:100%;height:100%;grid-template-rows:minmax(0,1fr) auto;gap:10px;justify-items:center;align-items:center}
+#demo .shotview > img{max-width:100%;max-height:calc(100vh - 250px);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#demo .thumbs{display:flex;gap:8px;justify-content:center}
+#demo .thumbs button{width:96px;border-radius:8px;overflow:hidden;opacity:.55;border:2px solid transparent}
+#demo .thumbs button[aria-current="true"]{opacity:1;border-color:#fff}
+#demo .thumbs img{width:100%;display:block}
+#demo .foot{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 18px;border-top:1px solid rgba(255,255,255,.08)}
+#demo .foot .btn{background:rgba(255,255,255,.1);color:#fff}
+#demo .foot .btn.p{background:var(--c)}
+#demo .foot .sp{flex:1;color:#9aa4b4;font-size:13px}
+
+/* hero (first view) */
+#hero{position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);z-index:5;text-align:center;color:#0F1B2D;display:none;width:min(640px,92vw);
+  background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px;padding:22px 24px;box-shadow:0 18px 50px rgba(10,20,40,.18)}
+#hero h1{font-size:clamp(26px,3.6vw,40px);line-height:1.05;letter-spacing:-.01em}
+#hero p{margin:10px auto 16px;color:#3c4656;font-size:15.5px;max-width:520px}
+#hero .btn{font-size:15px;padding:12px 20px}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:20;background:#0d1117;display:grid;place-items:center}
+#loader .wm{position:relative;font-size:clamp(34px,7vw,78px);color:rgba(255,255,255,.14)}
+#loader .wm span{position:absolute;inset:0;color:#fff;clip-path:inset(84% 0 0 0)}
+#loader small{position:absolute;left:0;right:0;bottom:12vh;text-align:center;color:#7d8798;font-size:13px}
+#fallbackNote{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:5;background:#fff3cd;color:#5c4400;border-radius:10px;padding:8px 12px;font-size:13px;display:none;max-width:92vw;text-align:center}
+
+@media (max-width:760px){
+  .bar{padding:10px;gap:6px}
+  .brand span{display:none}
+  .place{font-size:12.5px;padding:7px 11px}
+  .pill{padding:8px 11px;font-size:13px}
+  #switches{left:10px;bottom:68px;width:206px}
+  #mini{width:118px;right:10px;bottom:68px}
+  #nav{bottom:12px}
+  #hint{bottom:118px;font-size:12px;white-space:normal;width:86vw;text-align:center}
+  #demo .head span{display:none}
+  #demo .foot .sp{display:none}
+  #demo .foot{gap:6px;padding:0 10px}
+  #demo .foot .btn{padding:8px 10px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){.dot s{display:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Visite du siège Solvaryn">
+  <div id="tilt"><canvas id="gl"></canvas><div id="hot"></div></div>
+</div>
+
+<div class="bar">
+  <a class="brand" href="index.html" aria-label="Retour à l'accueil Solvaryn" style="text-decoration:none"><img src="branding/erp.svg" alt=""><span class="wordmark">← Solvaryn</span></a>
+  <div class="place" id="place" aria-live="polite">Vue d'ensemble</div>
+  <button class="pill" id="planBtn" title="Plan du siège">Plan</button>
+  <button class="pill" id="wsBtn" aria-expanded="false" aria-controls="ws"><span id="wsLabel">Mon espace</span><span id="wsCount">0</span></button>
+</div>
+
+<div id="hero">
+  <h1>Le siège Solvaryn</h1>
+  <p>Huit bureaux, huit logiciels de gestion. Hors ligne, en dinars, conformes aux règles algériennes. Entrez et découvrez chacun dans son bureau.</p>
+  <button class="btn p" id="enterBtn" style="--c:#1F4F8F">Entrer dans le siège</button>
+</div>
+
+<div id="nav">
+  <button class="pill" id="prevBtn" aria-label="Lieu précédent">←</button>
+  <button class="pill" id="menuBtn">Les bureaux</button>
+  <button class="pill" id="nextBtn" aria-label="Lieu suivant">→</button>
+</div>
+<div id="hint">Molette ou ↑ ↓ pour avancer · glisser ou ← → pour regarder</div>
+
+<div id="switches">
+  <h4>Ambiance <button id="swToggle" aria-expanded="true" aria-label="Afficher ou masquer les interrupteurs">▾</button></h4>
+  <label data-sw="lights">Lumières intérieures <input type="checkbox" class="tg" checked></label>
+  <label data-sw="monitors">Écrans d'ordinateur <input type="checkbox" class="tg" checked></label>
+  <label data-sw="servers">Activité des serveurs <input type="checkbox" class="tg" checked></label>
+  <label data-sw="exterior">Éclairage extérieur <input type="checkbox" class="tg" checked></label>
+  <label data-sw="doors">Portes d'entrée <input type="checkbox" class="tg" checked></label>
+</div>
+
+<div id="mini" aria-hidden="true"><canvas width="400" height="300"></canvas></div>
+
+<div id="card" role="dialog" aria-modal="false"></div>
+
+<div id="ws" role="dialog" aria-label="Mon espace">
+  <h3>Mon espace</h3>
+  <div class="sub">Vos logiciels, la licence et le nombre de postes. Rien n'est payé ici : vous préparez une demande de devis.</div>
+  <div id="wsList"></div>
+  <div class="total"><span>Total estimé</span><span id="wsTotal">0 DA</span></div>
+  <div class="note">Prix par poste, hors taxes. Essai gratuit 30 jours, sans carte bancaire. La licence s'active hors ligne avec une clé signée.</div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn p" id="quoteBtn" style="--c:#1F4F8F">Préparer ma demande de devis</button>
+    <button class="btn" id="copyBtn" style="display:none">Copier</button>
+  </div>
+  <textarea id="quote" readonly aria-label="Demande de devis"></textarea>
+</div>
+
+<div id="demo" role="dialog" aria-modal="true">
+  <div class="head"><img alt=""><div><h3></h3><span>Le vrai logiciel, enregistré sur des données réelles</span></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="video" aria-selected="true">Vidéo</button><button role="tab" data-tab="shots" aria-selected="false">Écrans</button></div>
+  </div>
+  <div class="body"><video playsinline controls muted preload="none"></video><div class="shotview"><img alt=""><div class="thumbs"></div></div></div>
+  <div class="foot"><button class="btn" id="demoBack">← Retour au bureau</button><span class="sp"></span><a class="btn" id="demoDl" download>Télécharger l'essai</a><button class="btn p" id="demoAdd">Ajouter à mon espace</button></div>
+</div>
+
+<div id="fallbackNote"></div>
+<div id="loader"><div class="wm wordmark">Solvaryn<span aria-hidden="true">Solvaryn</span></div><small id="loaderText">Préparation de la visite…</small></div>
+
+<script src="engine/app.js"></script>
+</body>
+</html>
