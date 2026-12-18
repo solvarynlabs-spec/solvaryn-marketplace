@@ -810,7 +810,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
           <div class="st__top">
             <div class="st__row1"><h3 class="st__h" data-flash-stb>Essayez<br>30 jours <span class="it">gratuits.</span></h3><div class="st__num" data-flash-stb>02</div></div>
             <div class="st__info">
-              <div><div class="st__tag">Installateur Windows</div><p class="st__p">Téléchargez, installez,<br>c'est prêt en deux minutes.</p></div>
+              <div><div class="st__tag">Lien privé</div><p class="st__p">Après l'achat ou votre demande,<br>le lien d'installation vous est envoyé.</p></div>
               <div><div class="st__tag">Vos vraies données</div><p class="st__p">Aucune donnée de démo :<br>vous démarrez avec votre entreprise.</p></div>
             </div>
           </div>
@@ -884,7 +884,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
         <div class="stats">
           <div class="stat"><b>8</b><span>logiciels</span></div>
           <div class="stat"><b>3</b><span>langues : FR, EN, AR</span></div>
-          <div class="stat"><b>30</b><span>jours d'essai gratuit</span></div>
+          <div class="stat"><b>30</b><span>jours d'essai, sur demande</span></div>
           <div class="stat"><b>0</b><span>connexion obligatoire</span></div>
         </div>
       </div>
@@ -936,7 +936,7 @@ body{font-family:"Work Sans",ui-sans-serif,system-ui,sans-serif}
         <li><a href="#tarifs">Catalogue</a></li><li><a href="#how">Comment ça marche</a></li><li><a href="visite.html">Showroom 3D</a></li><li><a href="#apropos">À propos</a></li><li><a href="#faq">Questions fréquentes</a></li>
       </ul></div>
       <div><h5>Légal et contact</h5><ul>
-        <li><button data-open-quote>Demander un devis</button></li><li><button data-legal="privacy">Confidentialité</button></li><li><button data-legal="terms">Conditions de licence</button></li><li><button data-legal="install">Aide à l'installation</button></li>
+        <li id="contact"><a href="https://wa.me/213796446383" target="_blank" rel="noopener">WhatsApp 0796 44 63 83</a></li><li><a href="https://wa.me/213563414247" target="_blank" rel="noopener">WhatsApp 0563 41 42 47</a></li><li><button data-open-quote>Demander un devis</button></li><li><button data-legal="privacy">Confidentialité</button></li><li><button data-legal="terms">Conditions de licence</button></li><li><button data-legal="install">Aide à l'installation</button></li>
       </ul></div>
     </div>
     <div class="footer__big" aria-hidden="true">Solvar<span class="it">yn</span></div>
@@ -1009,8 +1009,8 @@ const PAYMENT = {
   rib: "",           // RIB bancaire (20 chiffres)
   ccp: "",           // n° CCP + clé, ex. "0000000000 clé 00"
   rip: "",           // RIP Algérie Poste pour BaridiMob (20 chiffres)
-  whatsapp: "",      // ex. "213555000000" (format international, sans +)
-  phone: "",         // ex. "0555 00 00 00"
+  whatsapp: "213796446383", // format international, sans +
+  phone: "0796 44 63 83 ou le 0563 41 42 47",
   /* SofizPay : clé PUBLIQUE du compte marchand (commence par G). Ne jamais mettre ici la clé secrète (S...). */
   sofizpay: "GCBOEMS52WXFD2IC2YUJVQI74TTP3RBETE74TM6ZHGQL3R4B43RMMMKI",
 };
@@ -1072,7 +1072,7 @@ function planCard(p) {
         <p class="plan__txt">${p.text}</p>
         <ul class="plan__facts">${p.facts.map((f) => `<li>${f}</li>`).join("")}</ul>
         <div class="plan__price">${fmt(pr)}<small>${bill === "subscription" ? "par poste / an" : "par poste, une fois"}</small></div>
-        <div class="plan__btns"><button class="mini p" data-buy="${p.id}">Acheter</button>${p.video === false ? "" : `<button class="mini" data-video="${p.id}">▶ Vidéo</button>`}<button class="mini" data-open="${p.id}">Fiche FR · عربي</button>${p.soon ? `<span class="mini" aria-disabled="true" style="opacity:.6;cursor:default">Téléchargement bientôt</span>` : `<a class="mini dl" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>⬇ Télécharger</a>`}<button class="mini" data-add="${p.id}">Ajouter au devis</button></div>
+        <div class="plan__btns"><button class="mini p" data-buy="${p.id}">Acheter</button>${p.video === false ? "" : `<button class="mini" data-video="${p.id}">▶ Vidéo</button>`}<button class="mini" data-open="${p.id}">Fiche FR · عربي</button><button class="mini" data-contact="${p.id}">Nous contacter</button><button class="mini" data-add="${p.id}">Ajouter au devis</button></div>
       </div></article>`;
   }
 }
@@ -1085,6 +1085,13 @@ $$("#plans, #plansSante").forEach((grid) => grid.addEventListener("click", (e) =
   const card = e.target.closest(".plan"); if (card) openProduct(card.querySelector("[data-open]").dataset.open);
 }));
 $("#footProducts").innerHTML = P.map((p) => `<li><button data-open="${p.id}">${p.name}</button></li>`).join("");
+function contactSolvaryn(id) {
+  const p = BY[id];
+  const msg = `Bonjour Solvaryn, je suis intéressé(e) par ${p ? p.name : "vos logiciels"}. Je souhaite plus d'informations / un essai gratuit de 30 jours.`;
+  if (PAYMENT.whatsapp) window.open(`https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  else toast("Contact WhatsApp bientôt disponible");
+}
+document.addEventListener("click", (e) => { const c = e.target.closest("[data-contact]"); if (c) { e.stopPropagation(); return contactSolvaryn(c.dataset.contact); } }, true);
 document.addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o && !o.closest("#plans, #plansSante")) openProduct(o.dataset.open); });
 renderPlans();
 
@@ -1137,8 +1144,8 @@ const modal = $("#modal");
 let modalOpen = false;
 const LEGAL = {
   privacy: ["Confidentialité", `<p>Ce site ne crée aucun compte, ne dépose aucun cookie publicitaire et n'envoie aucune donnée à un serveur.</p><ul><li>Votre sélection, votre devis et vos commandes sont enregistrés uniquement dans votre navigateur (stockage local). Les informations de commande ne sont transmises que si vous envoyez vous-même le récapitulatif.</li><li>Le choix du thème clair ou sombre est enregistré de la même façon.</li><li>Les logiciels Solvaryn conservent vos données d'entreprise sur votre ordinateur.</li></ul>`],
-  terms: ["Conditions de licence", `<ul><li><b>Essai gratuit</b> : 30 jours, toutes les fonctions, sans engagement.</li><li><b>Abonnement annuel</b> : licence par poste, mises à jour incluses pendant un an.</li><li><b>Licence à vie</b> : licence par poste, réglée une seule fois.</li><li>La clé de licence est signée numériquement et s'active hors ligne.</li><li>Les prix sont en dinars algériens, hors taxes ; la TVA de 19 % est ajoutée à la commande.</li><li>La clé de licence est envoyée après réception du paiement.</li></ul>`],
-  install: ["Aide à l'installation", `<ul><li>Téléchargez l'installateur du logiciel voulu (Windows 10 ou 11, 64 bits).</li><li>Les installateurs ne sont pas encore signés numériquement : si Windows SmartScreen s'affiche, choisissez « Informations complémentaires » puis « Exécuter quand même ».</li><li>Au premier lancement, créez votre société et le compte administrateur.</li><li>L'essai de 30 jours démarre automatiquement. Saisissez votre clé dans Paramètres › Licence pour l'activer.</li></ul>`],
+  terms: ["Conditions de licence", `<ul><li><b>Essai gratuit</b> : 30 jours, toutes les fonctions, sans engagement, sur simple demande.</li><li><b>Abonnement annuel</b> : licence par poste, mises à jour incluses pendant un an.</li><li><b>Licence à vie</b> : licence par poste, réglée une seule fois.</li><li>La clé de licence est signée numériquement et s'active hors ligne.</li><li>Les prix sont en dinars algériens, hors taxes ; la TVA de 19 % est ajoutée à la commande.</li><li>La clé de licence est envoyée après réception du paiement.</li></ul>`],
+  install: ["Aide à l'installation", `<ul><li>Après l'achat (ou votre demande d'essai), Solvaryn vous envoie le lien privé de téléchargement de l'installateur (Windows 10 ou 11, 64 bits).</li><li>Les installateurs ne sont pas encore signés numériquement : si Windows SmartScreen s'affiche, choisissez « Informations complémentaires » puis « Exécuter quand même ».</li><li>Au premier lancement, créez votre société et le compte administrateur.</li><li>L'essai de 30 jours démarre automatiquement. Saisissez votre clé dans Paramètres › Licence pour l'activer.</li></ul>`],
 };
 function openModal(html, text) {
   $(".modal__content", modal).innerHTML = html; $(".modal__box", modal).classList.toggle("text", !!text); $(".modal__box", modal).classList.toggle("wide", !text && html.includes("class=\"sheet\""));
@@ -1161,7 +1168,7 @@ function openProduct(id, tab) {
       <div class="sheet__tabs" role="tablist"><button data-tab="shots" aria-selected="true">Photos et captures</button>${p.video === false ? "" : `<button data-tab="video" aria-selected="false">▶ Vidéo</button>`}</div>
       <div class="sheet__stage">
         <img class="sheet__main" src="shots/${id}-1.jpg" alt="${p.name}, capture d'écran réelle">
-        <video class="sheet__video" src="videos/${id}.mp4" controls playsinline preload="metadata" hidden></video>
+        ${p.video === false ? "" : `<video class="sheet__video" src="videos/${id}.mp4" controls playsinline preload="metadata" hidden></video>`}
       </div>
       <div class="sheet__thumbs"><button data-shot="p" aria-label="Photo"><img src="assets/photos/${id}.jpg" alt=""></button>${[1, 2, 3].map((n) => `<button data-shot="${n}" aria-label="Capture ${n}"><img src="shots/${id}-${n}.jpg" alt=""></button>`).join("")}</div>
     </div>
@@ -1173,7 +1180,8 @@ function openProduct(id, tab) {
         <div class="sheet__row"><label>Licence<select data-s="lic"><option value="subscription">Abonnement annuel — ${fmt(PRICES[id].subscription)} / poste</option><option value="lifetime">Licence à vie — ${fmt(PRICES[id].lifetime)} / poste</option></select></label>
         <label>Postes<input data-s="seats" type="number" min="1" max="500" value="1"></label></div>
         <div class="sheet__sum" data-sum></div>
-        <div class="sheet__btns"><button class="btn" data-step="pay">Acheter</button>${p.soon ? `<span class="btn ghost" aria-disabled="true" style="opacity:.6;cursor:default">Essai gratuit : bientôt</span>` : `<a class="btn ghost" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>Essai gratuit 30 jours</a>`}</div>
+        <div class="sheet__btns"><button class="btn" data-step="pay">Acheter</button><button class="btn ghost" data-contact="${p.id}">Nous contacter · essai gratuit</button></div>
+        <p class="fine" style="margin-top:.6rem;opacity:.75">Le lien de téléchargement est envoyé après l'achat, ou sur demande pour un essai de 30 jours.</p>
         <div class="sheet__links"><button data-add="${id}">${has(id) ? "Dans le devis ✓" : "Ajouter au devis"}</button><a href="visite.html?n=${4 + ORDER_NODES.indexOf(id)}">Voir son bureau en 3D</a></div>
       </div>
       <div class="sheet__pay" hidden></div>
@@ -1192,8 +1200,9 @@ function updateSum() {
 function showTab(t) {
   $$("[data-tab]", modal).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
   const v = $(".sheet__video", modal), m = $(".sheet__main", modal);
-  v.hidden = t !== "video"; m.hidden = t === "video";
+  if (v) v.hidden = t !== "video"; m.hidden = t === "video";
   $(".sheet__thumbs", modal).style.visibility = t === "video" ? "hidden" : "";
+  if (!v) return;
   if (t === "video") { v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } else v.pause();
 }
 const payLine = (label, val) => (val ? `<div class="pl"><span>${label}</span><b>${val}</b><button data-copy="${val}" aria-label="Copier ${label}">Copier</button></div>` : "");
@@ -1244,7 +1253,7 @@ function placeOrder(form) {
     <ol class="steps">
       <li><b>Payez ${fmt(t.ttc)}</b> par ${f.method === "bank" ? "virement bancaire" : "CCP ou BaridiMob"} en indiquant la référence <b>${ref}</b> comme motif.</li>
       <li><b>Envoyez la preuve de paiement</b> (reçu ou capture) avec la référence.</li>
-      <li><b>Recevez votre clé de licence</b> et saisissez-la dans Paramètres › Licence. L'activation se fait hors ligne.</li>
+      <li><b>Recevez votre lien de téléchargement et votre clé de licence</b>, puis saisissez la clé dans Paramètres › Licence. L'activation se fait hors ligne.</li>
     </ol>
     <div class="coords">${configured ? coords : `<div class="todo">Coordonnées de paiement non encore renseignées. Solvaryn doit compléter l'objet <code>PAYMENT</code> dans <code>index.html</code>.</div>`}</div>
     <div class="sheet__btns">${PAYMENT.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}">Envoyer la preuve sur WhatsApp</a>` : ""}<button class="btn ghost" data-copy-msg>Copier le récapitulatif</button></div>
@@ -1494,7 +1503,7 @@ document.addEventListener("click", (e) => {
   history.replaceState(null, "", location.pathname + location.hash);
   const show = () => openModal(`<h3>Retour du paiement</h3><div class="sheet__ref" style="background:oklch(73% .115 85);color:oklch(23% .05 168);display:flex;gap:.8rem;padding:.9rem 1rem;border-radius:1rem;margin-bottom:1rem"><span>Référence</span><b style="flex:1">${ref}</b></div>
     ${order ? `<p>${BY[order.product].name} · ${LIC[order.lic]} · ${order.seats} poste(s) · <b>${fmt(order.ttc)} TTC</b></p>` : ""}
-    <ul><li>Si le paiement a été accepté, la référence <b>${ref}</b> apparaît dans le compte SofizPay de Solvaryn.</li><li>Après vérification, votre clé de licence vous est envoyée par téléphone ou par e-mail.</li><li>Si le paiement a échoué ou a été annulé, rien n'a été débité : vous pouvez réessayer depuis la fiche du logiciel.</li></ul>
+    <ul><li>Si le paiement a été accepté, la référence <b>${ref}</b> apparaît dans le compte SofizPay de Solvaryn.</li><li>Après vérification, votre lien de téléchargement et votre clé de licence vous sont envoyés par WhatsApp.</li><li>Si le paiement a échoué ou a été annulé, rien n'a été débité : vous pouvez réessayer depuis la fiche du logiciel.</li></ul>
     ${extra ? `<div class="coords" style="margin-top:1rem">${extra}</div>` : ""}
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">${PAYMENT.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}">Prévenir Solvaryn sur WhatsApp</a>` : ""}<button class="btn ghost" data-copy="${msg.replace(/"/g, "&quot;")}">Copier le récapitulatif</button></div>`, true);
   document.addEventListener("preloader:done", () => setTimeout(show, 600), { once: true });

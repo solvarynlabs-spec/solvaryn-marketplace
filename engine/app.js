@@ -13,6 +13,8 @@ const FW = MOBILE ? 1120 : 1600, FH = MOBILE ? 630 : 900;
 const FRAMES = 130, CLIPS = 11, LAST = 11;
 
 const ORDER = ["pos", "stock", "invoice", "erp", "crm", "hr", "finance", "payroll"]; // nodes 4..11
+const WHATSAPP = "213796446383"; // même numéro que PAYMENT.whatsapp dans index.html (format international, sans +)
+const contactHref = (name) => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Bonjour Solvaryn, je suis intéressé(e) par ${name}. Je souhaite plus d'informations / un essai gratuit de 30 jours.`)}` : "index.html#contact";
 const P = {
   pos: { name: "Solvaryn POS", short: "Caisse", color: "#E8742A", setup: "Solvaryn-POS-Setup.exe",
     text: "Encaisser vite, sans erreur : lecteur code-barres, ticket imprimé, stock à jour.",
@@ -554,7 +556,7 @@ function cardHTML(sp) {
     switch (sp.key) {
       case "tv": return `<div class="kicker">Bureau ${p.short}</div><h3>${p.name}</h3><p>${p.text}</p><ul>${p.facts.map((f) => `<li>${f}</li>`).join("")}</ul>${price}<div class="row"><button class="btn p" data-add="${id}">Ajouter à mon espace</button><button class="btn" data-demo="shots">Essayer la démo</button></div>`;
       case "desk": return `<div class="kicker">Démo</div><h3>Le logiciel, en vrai</h3><img class="shot" src="shots/${id}-1.jpg" alt="Écran de ${p.name}"><p style="margin-top:10px">Entrez dans l'écran : la vraie interface, enregistrée sur des données réelles.</p><div class="row"><button class="btn p" data-demo="shots">Essayer la démo</button></div>`;
-      case "side": return `<div class="kicker">Vidéo</div><h3>${p.name} en une minute</h3><p>Une prise en main filmée dans le logiciel : création, saisie, impression.</p><img class="shot" src="shots/${id}-2.jpg" alt=""><div class="row"><button class="btn p" data-demo="video">Regarder la vidéo</button><a class="btn" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}" download>Télécharger l'essai</a></div>`;
+      case "side": return `<div class="kicker">Vidéo</div><h3>${p.name} en une minute</h3><p>Une prise en main filmée dans le logiciel : création, saisie, impression.</p><img class="shot" src="shots/${id}-2.jpg" alt=""><div class="row"><button class="btn p" data-demo="video">Regarder la vidéo</button><a class="btn" href="${contactHref(p.name)}" target="_blank" rel="noopener">Nous contacter · essai</a></div>`;
       case "special": return `<div class="kicker">Dans ce bureau</div><h3>${p.special[0]}</h3><p>${p.special[1]}</p>${price}<div class="row"><button class="btn p" data-add="${id}">Ajouter à mon espace</button></div>`;
     }
   }
@@ -642,7 +644,7 @@ function showDemo(id, tab) {
   demo.querySelector(".head img").src = logo(id);
   demo.querySelector(".head h3").textContent = p.name;
   demo.querySelector(".foot .sp").textContent = p.text;
-  $("#demoDl").href = `https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${p.setup}`;
+  $("#demoDl").href = contactHref(p.name);
   const big = shotview.querySelector("img"), th = shotview.querySelector(".thumbs");
   th.innerHTML = [1, 2, 3].map((k) => `<button aria-current="${k === 1}" data-k="${k}"><img src="shots/${id}-${k}.jpg" alt="Écran ${k}"></button>`).join("");
   big.src = `shots/${id}-1.jpg`; big.alt = `Écran de ${p.name}`;
@@ -690,7 +692,7 @@ function renderWs() {
   else list.innerHTML = items.map((i, k) => `<div class="item" data-k="${k}"><div class="top"><img src="${logo(i.id)}" alt=""><b>${P[i.id].name}</b><button data-rm="${k}">Retirer</button></div>
     <div class="opts"><select data-f="lic" aria-label="Licence">${Object.entries(LICENSES).map(([v, l]) => `<option value="${v}" ${v === i.lic ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label>Postes <input data-f="seats" type="number" min="1" max="500" value="${i.seats}"></label><span class="sum">${i.lic === "trial" ? "Gratuit" : fmt(lineTotal(i))}</span></div>
-    <a class="dl" href="https://github.com/solvarynlabs-spec/solvaryn-marketplace/releases/download/v1.0.0/${P[i.id].setup}" download>Télécharger l'installateur Windows</a></div>`).join("");
+    <a class="dl" href="${contactHref(P[i.id].name)}" target="_blank" rel="noopener">Nous contacter pour l'installation</a></div>`).join("");
   $("#wsTotal").textContent = fmt(items.reduce((a, i) => a + lineTotal(i), 0));
   $("#quote").style.display = "none"; $("#copyBtn").style.display = "none";
 }
