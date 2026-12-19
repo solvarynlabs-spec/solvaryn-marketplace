@@ -1305,7 +1305,7 @@ async function placeOrder(form) {
   const coords = f.method === "bank"
     ? payLine("Bénéficiaire", PAYMENT.beneficiary) + payLine("Banque", PAYMENT.bank) + payLine("RIB", PAYMENT.rib)
     : payLine("Bénéficiaire", PAYMENT.beneficiary) + payLine("CCP", PAYMENT.ccp) + payLine("RIP (BaridiMob)", PAYMENT.rip);
-  const msg = [`Commande Solvaryn ${ref}`, `${p.name} — ${LIC[sheet.lic]} — ${sheet.seats} poste(s)`, `Montant : ${fmt(t.ttc)} TTC`, `Client : ${f.name}${f.nif ? " — NIF " + f.nif : ""}`, `Téléphone : ${f.tel}${f.wilaya ? " — " + f.wilaya : ""}`, `Paiement : ${f.method === "bank" ? "virement bancaire" : "CCP / BaridiMob"}`, `Ci-joint ma preuve de paiement.`].join("\n");
+  const msg = [`Commande Solvaryn ${ref}`, `${p.name} — ${LIC[sheet.lic]} — ${sheet.seats} poste(s)`, `Montant : ${fmt(t.ttc)} TTC`, `Client : ${f.name}${f.nif ? " — NIF " + f.nif : ""}`, `Téléphone : ${f.tel}${f.wilaya ? " — " + f.wilaya : ""}`, `Paiement : ${f.method === "bank" ? "virement bancaire" : "CCP / BaridiMob"}`, configured ? `Ci-joint ma preuve de paiement.` : `Merci de m'envoyer les coordonnées de paiement.`].join("\n");
   $(".sheet__pay", modal).innerHTML = `<h4>Commande enregistrée</h4>
     <div class="sheet__ref"><span>Référence</span><b>${ref}</b><button data-copy="${ref}">Copier</button></div>
     <div class="sheet__recap">${p.name} · ${LIC[sheet.lic]} · ${sheet.seats} poste${sheet.seats > 1 ? "s" : ""}<br><b>${fmt(t.ttc)} TTC</b> (dont TVA ${fmt(t.tva)})</div>
@@ -1314,8 +1314,8 @@ async function placeOrder(form) {
       <li><b>Envoyez la preuve de paiement</b> (reçu ou capture) avec la référence.</li>
       <li><b>Recevez votre lien de téléchargement et votre clé de licence</b> dès réception du paiement : ils s'affichent dans l'<button class="lnk-u" data-client="${ref}">Espace client</button> (référence + téléphone) et vous sont aussi envoyés par WhatsApp.</li>
     </ol>
-    <div class="coords">${configured ? coords : `<div class="todo">Coordonnées de paiement non encore renseignées. Solvaryn doit compléter l'objet <code>PAYMENT</code> dans <code>index.html</code>.</div>`}</div>
-    <div class="sheet__btns">${PAYMENT.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}">Envoyer la preuve sur WhatsApp</a>` : ""}<button class="btn ghost" data-copy-msg>Copier le récapitulatif</button></div>
+    <div class="coords">${configured ? coords : `<p class="fine">Les coordonnées de paiement (${f.method === "bank" ? "RIB" : "CCP / RIP"}) vous sont envoyées sur WhatsApp : écrivez-nous avec votre référence <b>${ref}</b>.</p>`}</div>
+    <div class="sheet__btns">${PAYMENT.whatsapp ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${PAYMENT.whatsapp}?text=${encodeURIComponent(msg)}">${configured ? "Envoyer la preuve sur WhatsApp" : "Demander les coordonnées sur WhatsApp"}</a>` : ""}<button class="btn ghost" data-copy-msg>Copier le récapitulatif</button></div>
     ${PAYMENT.phone ? `<p class="fine">Une question ? Appelez le ${PAYMENT.phone}.</p>` : ""}`;
   $("[data-copy-msg]", modal).dataset.copy = msg;
 }
